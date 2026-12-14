@@ -202,7 +202,8 @@ function pintarNodo(nodo, nivel, abiertas) {
   const hojas = esLetra(nodo.camino + "/")
     ? versionesDe(nodo.camino.slice("GUILLE/letras/".length)) // la más nueva primero
     : ["GUILLE/descargas", "wiki/miradas"].includes(nodo.camino) ? [...nodo.hojas].sort((a, b) => b.nombre.localeCompare(a.nombre)) // la más nueva primero
-    : [...nodo.hojas].sort((a, b) => textoHoja(a).localeCompare(textoHoja(b), "es"));
+    : [...nodo.hojas].sort((a, b) => b.nombre.startsWith("indice-") - a.nombre.startsWith("indice-") // los índices, primero
+      || textoHoja(a).localeCompare(textoHoja(b), "es"));
   let html = "";
   for (const c of carpetas) {
     const abierta = abiertas.has(c.camino);
@@ -278,7 +279,7 @@ async function portada() {
   const bandeja = estado.paginas.filter((p) => p.carpeta === "BANDEJA" && p.nombre !== "LEEME").sort((a, b) => b.mtime - a.mtime);
   const semillas = en("GUILLE/semillas").sort((a, b) => b.mtime - a.mtime);
   const recientes = [...estado.paginas].sort((a, b) => b.mtime - a.mtime).slice(0, 8);
-  const ejercicios = en("wiki/ejercicios").sort((a, b) => a.nombre.localeCompare(b.nombre));
+  const ejercicios = en("wiki/ejercicios").filter((p) => !p.nombre.startsWith("indice-")).sort((a, b) => a.nombre.localeCompare(b.nombre));
   const diaDelAnio = Math.floor((hoy - new Date(hoy.getFullYear(), 0, 0)) / 86400000);
   const ejercicio = ejercicios[diaDelAnio % ejercicios.length];
   const maestros = en("wiki/maestros");
