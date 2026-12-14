@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estudio — Cerebro literario</title>
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icono-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Estudio">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+</head>
+<body>
+<div class="app">
+  <aside class="lateral" id="lateral">
+    <a class="marca" href="#/">
+      <span class="marca-signo" aria-hidden="true">❦</span>
+      <span>Cerebro<br>literario</span>
+    </a>
+    <form class="buscador" id="buscador" role="search">
+      <input type="search" id="buscar" placeholder="Buscar en el cerebro…" aria-label="Buscar" autocomplete="off">
+    </form>
+    <nav class="acciones">
+      <a href="#/" class="accion">Portada</a>
+      <a href="#/escribir" class="accion accion-principal">Hoja en blanco</a>
+      <a href="#/descarga" class="accion">Lo que me pasa</a>
+    </nav>
+    <nav class="arbol" id="arbol" aria-label="Páginas"></nav>
+    <button class="tema" id="tema" type="button">Modo noche</button>
+  </aside>
+  <div class="velo" id="velo"></div>
+  <main class="principal">
+    <header class="barra">
+      <button class="menu" id="menu" type="button" aria-label="Abrir menú">☰</button>
+      <button class="volver" id="volver" type="button" aria-label="Volver a lo anterior" title="Volver a lo anterior">←</button>
+      <span class="miga" id="miga"></span>
+    </header>
+    <div id="vista"></div>
+  </main>
+</div>
+<div class="aviso" id="aviso" role="status"></div>
+<script src="nube.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
